@@ -19,7 +19,6 @@ class App extends Component {
 
   addCartItem = product => {
     const {cartList} = this.state
-
     const productObject = cartList.find(
       eachCartItem => eachCartItem.id === product.id,
     )
@@ -29,27 +28,22 @@ class App extends Component {
         cartList: prevState.cartList.map(eachCartItem => {
           if (productObject.id === eachCartItem.id) {
             const updatedQuantity = eachCartItem.quantity + product.quantity
-
             return {...eachCartItem, quantity: updatedQuantity}
           }
-
           return eachCartItem
         }),
       }))
     } else {
       const updatedCartList = [...cartList, product]
-
       this.setState({cartList: updatedCartList})
     }
   }
 
   removeCartItem = id => {
     const {cartList} = this.state
-
     const updatedCartList = cartList.filter(
       eachCartItem => eachCartItem.id !== id,
     )
-
     this.setState({cartList: updatedCartList})
   }
 
@@ -58,10 +52,8 @@ class App extends Component {
       cartList: prevState.cartList.map(eachCartItem => {
         if (id === eachCartItem.id) {
           const updatedQuantity = eachCartItem.quantity + 1
-
           return {...eachCartItem, quantity: updatedQuantity}
         }
-
         return eachCartItem
       }),
     }))
@@ -69,7 +61,6 @@ class App extends Component {
 
   decrementCartItemQuantity = id => {
     const {cartList} = this.state
-
     const productObject = cartList.find(eachCartItem => eachCartItem.id === id)
 
     if (productObject.quantity > 1) {
@@ -77,10 +68,8 @@ class App extends Component {
         cartList: prevState.cartList.map(eachCartItem => {
           if (id === eachCartItem.id) {
             const updatedQuantity = eachCartItem.quantity - 1
-
             return {...eachCartItem, quantity: updatedQuantity}
           }
-
           return eachCartItem
         }),
       }))
